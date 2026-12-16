@@ -1,75 +1,64 @@
-﻿# The Player File
+# The Player File
 
-The Player File adalah website profil pribadi mahasiswa yang menggabungkan biodata, catatan perkuliahan, proyek, dan hobi bermain game. Tampilannya terinspirasi dari Persona 5 dengan warna merah, hitam, dan putih serta pemutar soundtrack berbentuk piringan di sidebar.
+Aplikasi web profil dan portofolio pribadi mahasiswa yang dikembangkan menggunakan **Next.js 16 (App Router)**, **TypeScript**, dan **Tailwind CSS**, dengan desain antarmuka yang terinspirasi dari Persona 5 sebagai luaran Praktikum Pemrograman Web (IFRWP5151).
 
-Proyek ini dibuat untuk tugas Pertemuan 9 Praktikum Web.
+## 1. Fitur Utama Aplikasi
 
-## Kegunaan
+- Dashboard dan About Me untuk menampilkan biodata dan profil pribadi.
+- Operasi CRUD data kemampuan (Skill), proyek (Project), dan nilai mata kuliah (Stats).
+- Halaman profil game Valorant, Mobile Legends, Honor of Kings, dan Wild Rift.
+- Pengaturan nama, bio, foto profil, dan data akademik melalui halaman Settings.
+- Pemutar soundtrack dengan fitur Play/Pause, Next, Previous, Shuffle, dan pengaturan volume.
+- REST API untuk memuat playlist soundtrack melalui `/api/soundtrack`.
+- Penyimpanan data secara otomatis menggunakan localStorage.
+- Antarmuka responsif dengan tema Persona 5.
 
-Website ini dapat digunakan sebagai profil atau portofolio pribadi: memperkenalkan diri, menampilkan kemampuan, mendokumentasikan proyek individu maupun kelompok, mencatat nilai mata kuliah, dan membagikan profil game dalam satu tempat.
+## 2. Teknologi yang Digunakan (Tech Stack)
 
-## Fitur
+- **Framework:** Next.js 16 (React 19, TypeScript)
+- **Styling & UI:** Tailwind CSS 4, shadcn/ui, Lucide React
+- **Animation:** Motion
+- **Data Storage:** localStorage dan IndexedDB
+- **Audio Metadata:** music-metadata
+- **API:** Next.js Route Handler
+- **Deployment:** Vercel Cloud Platform
 
-- **Dashboard dan About Me:** menampilkan identitas, biodata, dan ringkasan profil.
-- **Study - Skill:** mencatat kemampuan dengan rank 1 sampai 10 (MAX).
-- **Study - Project:** menampilkan nama, deskripsi, ilustrasi kartu, dan anggota proyek, hingga empat orang termasuk pemilik profil.
-- **Study - Stats:** menampilkan mata kuliah dan grade E sampai A melalui indikator visual.
-- **Hobby dan Games:** halaman profil Valorant, Mobile Legends, Honor of Kings, dan Wild Rift, termasuk tempat untuk rank dan karakter favorit. Data game diatur melalui `src/data/games.ts`.
-- **Settings:** mengubah nama, bio, foto profil, skill, proyek, nilai, serta pengaturan soundtrack.
-- **Soundtrack:** play/pause, lagu sebelumnya/berikutnya, shuffle, volume, serta pengaturan judul, penyanyi, dan cover. Lagu bawaan adalah **Last Surprise - Lyn**, dengan cover Persona 5 Original Soundtrack.
-- **Autoplay:** mencoba memutar musik saat web dibuka. Jika browser memblokirnya, musik dimulai pada klik atau penekanan tombol pertama. Musik tetap berjalan saat berpindah halaman.
-- **Penyimpanan lokal:** perubahan melalui Settings tersimpan otomatis di browser pada alamat dan port yang sama. Data ini tidak disinkronkan antarpengguna atau antarperangkat, dan dapat hilang ketika penyimpanan situs dihapus.
-- **Navigasi responsif:** sidebar untuk desktop dan menu untuk layar kecil.
+## 3. Panduan Instalasi Lokal
 
-## Teknologi
+1. Pastikan Node.js 20.9 atau versi lebih baru dan npm telah terinstal.
 
-Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Motion, Lucide React, dan music-metadata. Aplikasi tidak memerlukan database eksternal; profil yang diedit disimpan melalui localStorage. IndexedDB mendukung pemulihan musik lokal dari versi sebelumnya.
+2. Clone repositori ini ke komputer lokal:
+   `git clone -b modul-9 https://github.com/bbmngsg-stack/Praktikum-WEB-2026.git`
 
-## Menjalankan secara lokal
+3. Masuk ke direktori proyek:
+   `cd Praktikum-WEB-2026`
 
-Siapkan Node.js 20.9 atau lebih baru beserta npm, lalu jalankan dari folder proyek:
+4. Instal seluruh dependensi:
+   `npm ci`
 
-```bash
-npm ci
-npm run dev
-```
+5. Jalankan server pengembangan:
+   `npm run dev`
 
-Buka http://localhost:3000. Pastikan port 3000 tersedia.
+6. Buka aplikasi melalui browser:
+   `http://localhost:3000`
 
-Untuk menjalankan versi produksi:
+7. Untuk menjalankan aplikasi dalam mode produksi:
+   `npm run build`
+   `npm start`
 
-```bash
-npm run build
-npm start
-```
+Aplikasi tidak memerlukan konfigurasi database eksternal maupun file .env karena data disimpan secara lokal pada browser.
 
-## Mengubah isi website
+## 4. Batasan Sistem (System Limitations)
 
-1. Buka **Settings** dari ikon di kanan atas.
-2. Pilih **Profile**, **Study**, atau **Soundtrack** untuk mengubah data. Perubahan disimpan otomatis pada browser tersebut.
-3. Ubah `src/data/profile.ts` untuk mengganti profil awal dan `src/data/games.ts` untuk mengganti data game bawaan.
-4. Tambahkan file musik ke `public/media/music`, lalu klik **Muat ulang playlist** pada pengaturan Soundtrack. Untuk server produksi, sertakan aset sebelum build dan lakukan build ulang setelah menambah musik.
-5. Simpan gambar cover di `public/media/covers` dan gunakan path seperti `/media/covers/nama-cover.png`.
+- Aplikasi belum mendukung sistem registrasi, login, dan autentikasi pengguna.
+- Data hanya tersimpan pada browser yang digunakan dan belum mendukung sinkronisasi antarperangkat.
+- Data dapat hilang apabila penyimpanan browser dihapus.
+- Data rank dan karakter favorit game masih diatur melalui file `src/data/games.ts`.
+- Foto profil yang diunggah memiliki ukuran maksimal 2 MiB.
+- Pemutaran soundtrack secara otomatis bergantung pada kebijakan autoplay browser.
+- Penambahan file soundtrack dilakukan melalui direktori `public/media/music`.
 
-## Struktur proyek
+## 5. Live Deployment
 
-```text
-src/
-  app/          Halaman, layout, style, dan API playlist
-  components/   Komponen profil, Study, Settings, dan pemutar musik
-  data/         Profil awal dan data game
-  lib/          Model data, tipe playlist, dan penyimpanan audio
-public/
-  media/        Musik, cover, latar, karakter, dan kartu tarot
-```
-
-## Pemeriksaan
-
-```bash
-npm run lint
-npm run build
-```
-
-## Kredit aset
-
-Last Surprise dibawakan oleh Lyn dan berasal dari soundtrack Persona 5. Cover soundtrack dan aset Persona 5 digunakan sebagai referensi visual dalam proyek pembelajaran ini. Hak atas musik dan gambar tetap dimiliki oleh pemiliknya masing-masing.
+- **Vercel:** https://praktikum-web-2026-inky.vercel.app
+- **GitHub:** https://github.com/bbmngsg-stack/Praktikum-WEB-2026/tree/modul-9
